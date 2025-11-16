@@ -1,0 +1,20 @@
+{
+  "style": {
+    "language": "typescript",
+    "backend": "node-express",
+    "frontend": "react",
+    "db": "none",
+    "llm_adapter": "pluggable"
+  },
+  "rules": [
+    "use web sockets for long-running tasks",
+    "keep KiCad automation inside Docker",
+    "2-layer PCB default (top signals, bottom power/ground)",
+    "auto-size board with min 60x40 mm",
+    "component library: student-friendly parts only",
+    "always include unit tests for critical scripts",
+    "document each pipeline stage"
+  ]
+}
+
+

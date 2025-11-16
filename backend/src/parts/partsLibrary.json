@@ -1,0 +1,134 @@
+{
+  "microcontrollers": [
+    {
+      "id": "arduino-nano",
+      "name": "Arduino Nano (Through-Hole Headers)",
+      "supplierNeutralId": "MCU-ARDUINO-NANO",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "i/o": { "digital": 14, "analog": 8, "i2c": true, "spi": true, "uart": true },
+      "voltage": ["5V", "3.3V (via regulator)"],
+      "replacements": ["pro-micro", "rp2040-pico"]
+    },
+    {
+      "id": "pro-micro",
+      "name": "Pro Micro (ATmega32U4, USB Micro-B)",
+      "supplierNeutralId": "MCU-PRO-MICRO",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "i/o": { "digital": 18, "analog": 9, "i2c": true, "spi": true, "uart": true },
+      "voltage": ["5V", "3.3V"],
+      "replacements": ["arduino-nano", "rp2040-pico"]
+    },
+    {
+      "id": "esp32-module",
+      "name": "ESP32 Dev Module (Header-Friendly)",
+      "supplierNeutralId": "MCU-ESP32-DEV",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "i/o": { "digital": 30, "analog": 12, "i2c": true, "spi": true, "uart": true, "wifi": true, "bt": true },
+      "voltage": ["3.3V"],
+      "replacements": ["rp2040-pico"]
+    },
+    {
+      "id": "rp2040-pico",
+      "name": "Raspberry Pi Pico (Headers)",
+      "supplierNeutralId": "MCU-RP2040-PICO",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "i/o": { "digital": 26, "analog": 3, "i2c": true, "spi": true, "uart": true, "usb": true },
+      "voltage": ["3.3V"],
+      "replacements": ["arduino-nano"]
+    }
+  ],
+  "displays": [
+    {
+      "id": "ili9341-2.2",
+      "name": "ILI9341 2.2\" TFT (SPI)",
+      "supplierNeutralId": "DISP-ILI9341-2P2",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "interface": "SPI",
+      "voltage": ["3.3V", "5V tolerant (via level shift/module)"],
+      "replacements": []
+    }
+  ],
+  "inputModules": [
+    {
+      "id": "ky-023-joystick",
+      "name": "KY-023 Joystick Module",
+      "supplierNeutralId": "INPUT-JOYSTICK-KY023",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "voltage": ["3.3V", "5V"],
+      "replacements": []
+    },
+    {
+      "id": "tactile-6mm",
+      "name": "Tactile Button 6mm (Through-Hole)",
+      "supplierNeutralId": "INPUT-BUTTON-6MM",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "notes": "Generic 6x6mm tact switch",
+      "replacements": []
+    }
+  ],
+  "drivers": [
+    {
+      "id": "l298n-module",
+      "name": "L298N Motor Driver Module",
+      "supplierNeutralId": "DRV-L298N-MODULE",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "voltage": ["5V logic", "Up to 12V motor"],
+      "replacements": ["mosfet-small"]
+    },
+    {
+      "id": "mosfet-small",
+      "name": "Small MOSFET Driver (e.g., AO3400 breakout)",
+      "supplierNeutralId": "DRV-MOSFET-SMALL",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "voltage": ["3.3V", "5V logic"],
+      "replacements": []
+    }
+  ],
+  "power": [
+    {
+      "id": "ams1117-3v3-module",
+      "name": "AMS1117 3.3V Regulator Module",
+      "supplierNeutralId": "PWR-AMS1117-3V3",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "replacements": []
+    },
+    {
+      "id": "usb-c-connector",
+      "name": "USB-C Power Connector (Breakout-Friendly)",
+      "supplierNeutralId": "CONN-USB-C-PWR",
+      "footprint": "TH/Pin Header",
+      "studentFriendly": true,
+      "replacements": []
+    },
+    {
+      "id": "jst-ph-2",
+      "name": "JST-PH-2 Battery Connector",
+      "supplierNeutralId": "CONN-JST-PH-2",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "replacements": []
+    }
+  ],
+  "generic": [
+    {
+      "id": "generic-passives",
+      "name": "Generic Passives (Resistors, Capacitors)",
+      "supplierNeutralId": "GEN-PASSIVES",
+      "footprint": "TH",
+      "studentFriendly": true,
+      "replacements": []
+    }
+  ]
+}
+
+

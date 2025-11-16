@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Backend deps
+        run: |
+          cd backend
+          npm ci
+      - name: Frontend deps
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Backend tests (Jest)
+        run: |
+          cd backend
+          npm test
+
+      - name: Frontend tests (Vitest)
+        run: |
+          cd frontend
+          npm test
+
+      - name: Scripts smoke tests (no KiCad build)
+        run: |
+          chmod +x tests/scripts/smoke.sh
+          tests/scripts/smoke.sh
+
+      - name: Build Docker images (smoke only)
+        run: |
+          echo "Skipping heavy KiCad image build in CI (smoke only)."
+
